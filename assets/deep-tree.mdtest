@@ -1,0 +1,6 @@
+# Deep, narrow directory tree: create, stat, remove across depth 5, branching 4.
+# Exercises the dentry tree and per-level hydration rather than one wide dir.
+-z 5
+-b 4
+-C -T -r
+-n 100

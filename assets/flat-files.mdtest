@@ -1,0 +1,5 @@
+# Wide single directory of 0-byte files: create, stat, read, remove.
+# Stresses per-directory readdir hydration and lookup on one shared dir.
+-F
+-C -T -E -r
+-n 20000

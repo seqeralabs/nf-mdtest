@@ -1,0 +1,5 @@
+# Wide single directory of subdirectories: create, stat, remove.
+# Exercises the directory-creation and stat paths (mkdir/rmdir/getattr).
+-D
+-C -T -r
+-n 5000

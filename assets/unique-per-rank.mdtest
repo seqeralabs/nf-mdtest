@@ -1,0 +1,6 @@
+# One private directory per MPI rank (-u): create, stat, read, remove.
+# With --ranks > 1 this measures parallel scaling without cross-rank contention
+# on a single directory. Pair with flat-files (shared dir) to isolate locking.
+-F -u
+-C -T -E -r
+-n 10000
