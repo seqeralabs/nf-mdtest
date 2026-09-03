@@ -25,7 +25,9 @@ process MDTEST {
     # file 0-byte, so mdtest measures the metadata plane, not data transfer.
     ARGS="\$(grep -vE '^[[:space:]]*#' ${jobfile} | tr '\\n' ' ')"
 
-    mpirun --allow-run-as-root -np ${ranks} \\
+    # --oversubscribe: the Fusion task container exposes fewer OpenMPI "slots"
+    # than the requested ranks, so without it mpirun refuses to launch.
+    mpirun --allow-run-as-root --oversubscribe -np ${ranks} \\
         mdtest -i ${iterations} -w 0 \$ARGS -d "\$WORKDIR" \\
         | tee ${results}
     """
