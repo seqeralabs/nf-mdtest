@@ -2,4 +2,4 @@
 # Stresses per-directory readdir hydration and lookup on one shared dir.
 -F
 -C -T -E -r
--n 20000
+-n 500

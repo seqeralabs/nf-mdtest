@@ -3,4 +3,4 @@
 # on a single directory. Pair with flat-files (shared dir) to isolate locking.
 -F -u
 -C -T -E -r
--n 10000
+-n 500

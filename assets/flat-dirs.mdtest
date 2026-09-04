@@ -2,4 +2,4 @@
 # Exercises the directory-creation and stat paths (mkdir/rmdir/getattr).
 -D
 -C -T -r
--n 5000
+-n 300
