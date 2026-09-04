@@ -1,0 +1,5 @@
+# Tiny fast-iteration workload: a few hundred 0-byte files, create/stat/read/remove.
+# For validating the pipeline + frontend flip in minutes, not the real benchmark.
+-F
+-C -T -E -r
+-n 300
