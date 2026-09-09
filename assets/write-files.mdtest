@@ -1,0 +1,9 @@
+# Wide single directory of small WRITTEN files: create+write+close, stat, read,
+# remove. Mirrors flat-files but each file carries 4 KiB of data (-w), so close()
+# stages a temporal object and pays the release-time retarget/upload path that
+# 0-byte flat-files never touches. Pair with flat-files to isolate the cost of
+# the written-file close path.
+-F
+-C -T -E -r
+-n 500
+-w 4096

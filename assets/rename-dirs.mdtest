@@ -1,0 +1,9 @@
+# Wide single directory of subdirectories with the rename phase enabled: create,
+# stat, rename, remove. -U turns on mdtest's Directory rename phase, so this
+# exercises the namespace mutation and retarget paths that rename() drives.
+# NOTE: -U was added to mdtest after the 4.0.0 release, so this needs an IOR
+# build from master (see the Dockerfile IOR_REF pin). mdtest only renames
+# directories, never files.
+-D
+-C -T -U -r
+-n 300
