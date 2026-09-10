@@ -39,5 +39,9 @@ process MDTEST {
     mpirun --allow-run-as-root --oversubscribe -np ${ranks} \\
         mdtest -i ${iterations} -w 0 \$ARGS -d "\$WORKDIR" \\
         | tee ${results}
+
+    # DIAGNOSTIC: publish the Fusion daemon debug log (FUSION_LOG_OUTPUT) into the
+    # task workdir so the ListObjects prefixes and pre-mkdir lookups can be read.
+    cp /tmp/fusion.log "\$BASE/fusion-debug.log" 2>/dev/null || true
     """
 }
