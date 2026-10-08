@@ -17,6 +17,8 @@ process MDTEST {
     script:
     def results = "${jobfile.baseName}.txt"
     """
+    ${task.ext.mount ?: ''}
+
     BASE="${basedir != 'UNDEFINED' ? basedir : '$PWD'}"
     WORKDIR="\$BASE/mdtest-${jobfile.baseName}"
     mkdir -p "\$WORKDIR"
