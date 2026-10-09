@@ -21,6 +21,10 @@ process MDTEST {
 
     BASE="${basedir != 'UNDEFINED' ? basedir : '$PWD'}"
     WORKDIR="\$BASE/mdtest-${jobfile.baseName}"
+
+    # A retried task (e.g. after a spot reclaim) finds the killed attempt's
+    # tree here, and mdtest would then fail to create over it.
+    rm -rf "\$WORKDIR"
     mkdir -p "\$WORKDIR"
 
     # Flags come from the job file (comment lines stripped). -w 0 keeps every
