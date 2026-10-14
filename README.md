@@ -83,7 +83,7 @@ nextflow run . -profile fusion -work-dir s3://<bucket>/scratch \
 - mdtest has no JSON output; results are the raw summary tables. A parser to
   turn them into a single comparison table is a follow-up.
 - The tool image is built from `modules/mdtest/Dockerfile` and pushed to
-  `cr.seqera.io/public/fusion/nf-mdtest` by `.github/workflows/release.yml` (the
+  `public.cr.seqera.io/fusion/nf-mdtest` by `.github/workflows/release.yml` (the
   same pattern as `seqeralabs/fusion-xfstests`), so the IOR-from-source build
   runs once in CI rather than per run. On a Fusion compute environment Wave
   injects the Fusion layer additively on top of it. `-profile local` uses a
