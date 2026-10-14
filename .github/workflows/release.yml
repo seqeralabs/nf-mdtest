@@ -44,9 +44,9 @@ jobs:
         if: ${{ github.event_name != 'pull_request' }}
         uses: docker/login-action@9780b0c442fbb1117ed29e0efdff1e18412f7567 # v3.3.0
         with:
-          registry: cr.seqera.io
-          username: ${{ secrets.CR_SEQERA_IO_PUSH_CREDS_USERNAME }}
-          password: ${{ secrets.CR_SEQERA_IO_PUSH_CREDS_PASSWORD }}
+          registry: public.cr.seqera.io
+          username: fusion-ci-admin
+          password: ${{ secrets.SEQERA_PUBLIC_CR_PASSWORD }}
 
       - name: Find version 🏷
         id: version
@@ -58,8 +58,8 @@ jobs:
           context: modules/mdtest
           file: modules/mdtest/Dockerfile
           tags: |
-            cr.seqera.io/public/fusion/nf-mdtest:latest
-            cr.seqera.io/public/fusion/nf-mdtest:${{ steps.version.outputs.VERSION }}
+            public.cr.seqera.io/fusion/nf-mdtest:latest
+            public.cr.seqera.io/fusion/nf-mdtest:${{ steps.version.outputs.VERSION }}
           cache-from: type=registry,ref=ghcr.io/${{ github.repository }}/nf-mdtest:buildcache
           cache-to: type=registry,ref=ghcr.io/${{ github.repository }}/nf-mdtest:buildcache,mode=max
           push: ${{ github.event_name != 'pull_request' }}
