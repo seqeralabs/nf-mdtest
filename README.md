@@ -4,7 +4,7 @@
 performance with [mdtest](https://github.com/hpc/ior) (the metadata benchmark
 from the IOR suite). It exists to compare Fusion's two metadata frontends
 (`fusefs` and `entryfs`) under realistic, concurrent metadata workloads, and to
-track metadata performance over time (COMP-1611).
+track metadata performance over time.
 
 It is the workload-level companion to the Go microbenchmarks in the `fusion`
 repo (`internal/vfs` and `internal/fusefs`): those isolate per-op cost single
