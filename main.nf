@@ -9,6 +9,6 @@ workflow {
         params.basedir ?: 'UNDEFINED',
         params.ranks,
         params.iterations,
-        ch_jobs
+        ch_jobs,
     )
 }

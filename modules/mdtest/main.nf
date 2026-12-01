@@ -12,7 +12,7 @@ process MDTEST {
     path jobfile
 
     output:
-    path("*.txt"), emit: results
+    path ("*.txt"), emit: results
 
     script:
     def results = "${jobfile.baseName}.txt"
