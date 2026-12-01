@@ -54,14 +54,16 @@ nextflow run . -profile fusion -work-dir s3://<bucket>/scratch \
 
 ## Parameters
 
-| Parameter     | Description                                              | Default        |
-| ------------- | -------------------------------------------------------- | -------------- |
-| `job_files`   | Glob of mdtest workload files under `assets/`            | `[]`           |
-| `basedir`     | Directory to run mdtest in (the Fusion mount, or `/tmp`) | task `workDir` |
-| `ranks`       | MPI ranks (`mpirun -np`); the concurrency dimension      | `1`            |
-| `iterations`  | mdtest iterations (`-i`); reports min/mean/max/stddev    | `3`            |
-| `frontend`    | `fusefs` or `entryfs` (fusion profile only)              | `fusefs`       |
-| `outdir`      | Where to publish result tables                           | `null`         |
+| Parameter          | Description                                                                                                  | Default        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------ | -------------- |
+| `job_files`        | Glob of mdtest workload files; relative paths fall back to the pipeline, so `assets/*.mdtest` works anywhere | required       |
+| `basedir`          | Directory to run mdtest in (the Fusion mount, or `/tmp`)                                                     | task `workDir` |
+| `ranks`            | MPI ranks (`mpirun -np`); the concurrency dimension                                                          | `1`            |
+| `iterations`       | mdtest iterations (`-i`); reports min/mean/max/stddev                                                        | `3`            |
+| `frontend`         | `fusefs` or `entryfs` (fusion profile only)                                                                  | `fusefs`       |
+| `pprof`            | Fusion profiles to record, passed as `FUSION_PPROF` (fusion profile only)                                    | unset          |
+| `outdir`           | Where to publish result tables; on cloud runs set a persistent location such as `s3://my-bucket/results`     | `results`      |
+| `publish_dir_mode` | How result tables are published (Nextflow `publishDir` mode)                                                 | `copy`         |
 
 ## Workloads
 

@@ -14,13 +14,13 @@
       "properties": {
         "job_files": {
           "type": "string",
-          "description": "Glob of mdtest workload files, for example 'assets/*.mdtest'.",
+          "description": "Glob of mdtest workload files, for example 'assets/*.mdtest'. A relative path is looked up in the launch directory first, then in the pipeline itself, so the bundled workloads work from any launch directory. Absolute paths and object-store globs (s3://...) also work.",
           "fa_icon": "fas fa-file-alt"
         },
         "outdir": {
           "type": "string",
           "format": "directory-path",
-          "description": "Where to publish the result tables. Defaults to 'results' in the launch directory.",
+          "description": "Where to publish the result tables. Defaults to 'results' in the launch directory. For cloud runs, set a persistent location such as 's3://my-bucket/results': the default folder is local to the head job and is lost when it exits.",
           "fa_icon": "fas fa-folder-open"
         },
         "publish_dir_mode": {
