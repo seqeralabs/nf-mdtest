@@ -4,11 +4,11 @@
 performance with [mdtest](https://github.com/hpc/ior) (the metadata benchmark
 from the IOR suite). It exists to compare Fusion's two metadata frontends
 (`fusefs` and `entryfs`) under realistic, concurrent metadata workloads, and to
-track metadata performance over time (COMP-1611).
+track metadata performance over time.
 
-It is the workload-level companion to the Go microbenchmarks in the `fusion`
-repo (`internal/vfs` and `internal/fusefs`): those isolate per-op cost single
-threaded, this drives real workloads at scale with concurrency via MPI ranks.
+It complements Fusion's per-operation microbenchmarks: those isolate the cost
+of a single operation on one thread, while nf-mdtest drives real workloads at
+scale, with concurrency from MPI ranks.
 
 ## How it works
 
@@ -54,14 +54,16 @@ nextflow run . -profile fusion -work-dir s3://<bucket>/scratch \
 
 ## Parameters
 
-| Parameter     | Description                                              | Default        |
-| ------------- | -------------------------------------------------------- | -------------- |
-| `job_files`   | Glob of mdtest workload files under `assets/`            | `[]`           |
-| `basedir`     | Directory to run mdtest in (the Fusion mount, or `/tmp`) | task `workDir` |
-| `ranks`       | MPI ranks (`mpirun -np`); the concurrency dimension      | `1`            |
-| `iterations`  | mdtest iterations (`-i`); reports min/mean/max/stddev    | `3`            |
-| `frontend`    | `fusefs` or `entryfs` (fusion profile only)              | `fusefs`       |
-| `outdir`      | Where to publish result tables                           | `null`         |
+| Parameter          | Description                                                                                                  | Default        |
+| ------------------ | ------------------------------------------------------------------------------------------------------------ | -------------- |
+| `job_files`        | Glob of mdtest workload files; relative paths fall back to the pipeline, so `assets/*.mdtest` works anywhere | required       |
+| `basedir`          | Directory to run mdtest in (the Fusion mount, or `/tmp`)                                                     | task `workDir` |
+| `ranks`            | MPI ranks (`mpirun -np`); the concurrency dimension                                                          | `1`            |
+| `iterations`       | mdtest iterations (`-i`); reports min/mean/max/stddev                                                        | `3`            |
+| `frontend`         | `fusefs` or `entryfs` (fusion profile only)                                                                  | `fusefs`       |
+| `pprof`            | Fusion profiles to record, passed as `FUSION_PPROF` (fusion profile only)                                    | unset          |
+| `outdir`           | Where to publish result tables; on cloud runs set a persistent location such as `s3://my-bucket/results`     | `results`      |
+| `publish_dir_mode` | How result tables are published (Nextflow `publishDir` mode)                                                 | `copy`         |
 
 ## Workloads
 
