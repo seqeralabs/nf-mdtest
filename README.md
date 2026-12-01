@@ -6,9 +6,9 @@ from the IOR suite). It exists to compare Fusion's two metadata frontends
 (`fusefs` and `entryfs`) under realistic, concurrent metadata workloads, and to
 track metadata performance over time.
 
-It is the workload-level companion to the Go microbenchmarks in the `fusion`
-repo (`internal/vfs` and `internal/fusefs`): those isolate per-op cost single
-threaded, this drives real workloads at scale with concurrency via MPI ranks.
+It complements Fusion's per-operation microbenchmarks: those isolate the cost
+of a single operation on one thread, while nf-mdtest drives real workloads at
+scale, with concurrency from MPI ranks.
 
 ## How it works
 
